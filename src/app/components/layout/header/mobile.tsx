@@ -36,7 +36,7 @@ const Mobile = () => (
 					items={[
 						{ name: 'home', url: '/', icon: Home },
 						{ name: 'gallery', url: '/gallery', icon: Store },
-						{ name: 'your-cads', url: '.', icon: Luggage },
+						{ name: 'purchases', url: '.', icon: Luggage },
 					]}
 				/>
 			</sidebar.Header>

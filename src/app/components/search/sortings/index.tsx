@@ -42,8 +42,6 @@ const Sortings = ({ getSorting, updateSorting, sortings }: Props) => {
 		}
 	};
 
-	if (!sortings) return;
-
 	const handleSelect = (name?: string) => {
 		setSorting(() => name ?? initial);
 		updateSorting({ type: name, direction });
@@ -58,7 +56,10 @@ const Sortings = ({ getSorting, updateSorting, sortings }: Props) => {
 			<ArrowUpDown />
 			<SortingsCombobox
 				current={sorting}
-				options={sortings.map((x) => ({ value: x, label: format(x) }))}
+				options={(sortings ?? []).map((x) => ({
+					value: x,
+					label: format(x),
+				}))}
 				onSelect={handleSelect}
 			>
 				<span className='flex justify-between items-center gap-x-2 px-8 py-3 bg-secondary text-popover-foreground text-xs md:text-lg border-2 border-border rounded-2xl cursor-pointer select-none hover:brightness-80 transition duration-200'>

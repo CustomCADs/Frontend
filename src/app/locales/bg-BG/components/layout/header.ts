@@ -4,7 +4,7 @@ export default {
 	home: 'Начало',
 	gallery: 'Галерия',
 	cart: 'Количка',
-	'your-cads': 'Твоите 3D Модели',
+	purchases: 'Покупки',
 	notifications: 'Известия',
 	account: 'Акаунт',
 	preferences: 'Предпочитания',

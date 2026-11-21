@@ -47,12 +47,13 @@ const Empty = ({ media, title, description, link }: Props) => {
 								<Link to='/register'>{tEmpty('link')}</Link>
 							</Button>
 						</tooltip.Trigger>
-						<tooltip.Content>
-							{store.authn &&
-								tEmpty('tooltip', {
+						{store.authn && (
+							<tooltip.Content>
+								{tEmpty('tooltip', {
 									role: tRoles(store.authz),
 								})}
-						</tooltip.Content>
+							</tooltip.Content>
+						)}
 					</tooltip.Root>
 				)}
 			</empty.Content>

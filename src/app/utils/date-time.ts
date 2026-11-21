@@ -1,25 +1,29 @@
 import { getLanguageCookie, getTimeZoneCookie } from '@/lib/isomorphic/locale';
 
 type FormatAbsoluteOptions = {
-	date: string;
+	date?: string | Date;
 	locale?: string;
 	dateOnly?: boolean;
+	timeOnly?: boolean;
 };
 export const format = ({
 	date,
 	locale = getLanguageCookie(),
 	dateOnly = false,
+	timeOnly = false,
 }: FormatAbsoluteOptions) =>
-	new Date(date).toLocaleString(locale, {
-		timeZone: getTimeZoneCookie(),
-		hour12: false,
-		year: 'numeric',
-		month: '2-digit',
-		day: '2-digit',
-		hour: dateOnly ? undefined : '2-digit',
-		minute: dateOnly ? undefined : '2-digit',
-		second: dateOnly ? undefined : '2-digit',
-	});
+	date
+		? new Date(date).toLocaleString(locale, {
+				timeZone: getTimeZoneCookie(),
+				hour12: false,
+				year: timeOnly ? undefined : 'numeric',
+				month: timeOnly ? undefined : '2-digit',
+				day: timeOnly ? undefined : '2-digit',
+				hour: dateOnly ? undefined : '2-digit',
+				minute: dateOnly ? undefined : '2-digit',
+				second: dateOnly ? undefined : '2-digit',
+			})
+		: null;
 
 type Interval = 'month' | 'week' | 'day' | 'hour' | 'minute' | 'second';
 type FormatRelativeOptions = {
