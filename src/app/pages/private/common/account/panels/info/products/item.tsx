@@ -1,6 +1,7 @@
 import { Link } from '@tanstack/react-router';
 import { useQuery } from '@customcads/react-sdk';
 import { uuid } from '@/lib/utils';
+import { useCommonTranslations } from '@/app/hooks/locales/translations/common';
 import * as dateTime from '@/app/utils/date-time';
 import Remove from './remove';
 
@@ -9,6 +10,7 @@ const Item = ({ id, viewedAt }: Props) => {
 	const { data: product } = useQuery(({ products }) =>
 		products.gallery.single({ id }),
 	);
+	const tTime = useCommonTranslations('time');
 
 	return (
 		<div className='flex justify-between gap-x-2 text-nowrap py-2'>
@@ -30,6 +32,7 @@ const Item = ({ id, viewedAt }: Props) => {
 					{dateTime.formatRelative({
 						date: viewedAt,
 						limit: 'minute',
+						tTime,
 					})}
 				</span>
 			</div>

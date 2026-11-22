@@ -1,6 +1,7 @@
+import { Time } from '@/types/units';
 import { getLanguageCookie, getTimeZoneCookie } from '@/lib/isomorphic/locale';
 
-type FormatAbsoluteOptions = {
+type AbsoluteOptions = {
 	date?: string | Date;
 	locale?: string;
 	dateOnly?: boolean;
@@ -11,7 +12,7 @@ export const format = ({
 	locale = getLanguageCookie(),
 	dateOnly = false,
 	timeOnly = false,
-}: FormatAbsoluteOptions) =>
+}: AbsoluteOptions) =>
 	date
 		? new Date(date).toLocaleString(locale, {
 				timeZone: getTimeZoneCookie(),
@@ -25,42 +26,39 @@ export const format = ({
 			})
 		: null;
 
-type Interval = 'month' | 'week' | 'day' | 'hour' | 'minute' | 'second';
-type FormatRelativeOptions = {
+type RelativeOptions = {
 	date: string;
-	limit?: Interval;
+	limit?: Exclude<Time, 'year'>;
+	tTime: (key: Time, options: { count: number }) => string;
 };
-export const formatRelative = ({ date, limit }: FormatRelativeOptions) => {
+export const formatRelative = ({ date, limit, tTime }: RelativeOptions) => {
 	const now = new Date();
 	const seconds = Math.floor(
 		(now.getTime() - new Date(date).getTime()) / 1000,
 	);
 
-	const intervals: { label: Interval | 'year'; seconds: number }[] = [
-		{ label: 'year', seconds: 60 * 60 * 24 * 365 },
-		{ label: 'month', seconds: 60 * 60 * 24 * 30 },
-		{ label: 'week', seconds: 60 * 60 * 24 * 7 },
-		{ label: 'day', seconds: 60 * 60 * 24 },
-		{ label: 'hour', seconds: 60 * 60 },
-		{ label: 'minute', seconds: 60 },
-		{ label: 'second', seconds: 1 },
+	const times: Array<{ interval: Time; seconds: number }> = [
+		{ interval: 'year', seconds: 60 * 60 * 24 * 365 },
+		{ interval: 'month', seconds: 60 * 60 * 24 * 30 },
+		{ interval: 'week', seconds: 60 * 60 * 24 * 7 },
+		{ interval: 'day', seconds: 60 * 60 * 24 },
+		{ interval: 'hour', seconds: 60 * 60 },
+		{ interval: 'minute', seconds: 60 },
+		{ interval: 'second', seconds: 1 },
 	];
 
 	if (limit) {
-		const limitInterval = intervals.find((i) => i.label === limit);
-		if (limitInterval && seconds < limitInterval.seconds) {
+		const time = times.find((x) => x.interval === limit);
+		if (!!time && seconds < time.seconds) {
 			return `<1 ${limit} ago`;
 		}
 	}
 
-	for (const interval of intervals) {
-		const count = Math.floor(seconds / interval.seconds);
-		if (count === 1) {
-			return `${count} ${interval.label} ago`;
-		}
-		if (count > 1) {
-			return `${count} ${interval.label}s ago`;
-		}
+	for (const time of times) {
+		const count = Math.floor(seconds / time.seconds);
+
+		if (count < 1) continue;
+		return tTime(time.interval, { count });
 	}
 
 	return 'just now';

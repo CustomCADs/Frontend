@@ -3,6 +3,7 @@ import { CalendarFold, ReceiptEuro } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useMoneyFormatter } from '@/app/hooks/locales/useMoneyFormatter';
 import { useCustomerTranslations } from '@/app/hooks/locales/translations/pages/private';
+import { useCommonTranslations } from '@/app/hooks/locales/translations/common';
 import { Button, tooltip } from '@/app/components/ui';
 import * as dateTime from '@/app/utils/date-time';
 import Item from './item';
@@ -16,6 +17,7 @@ const Cart = ({ cartId }: Props) => {
 	const { data: cart } = useQuery(({ purchasedCarts }) =>
 		purchasedCarts.single({ id: cartId }),
 	);
+	const tTime = useCommonTranslations('time');
 
 	if (!cart) return;
 
@@ -37,6 +39,7 @@ const Cart = ({ cartId }: Props) => {
 						<tooltip.Trigger>
 							{dateTime.formatRelative({
 								date: cart.purchasedAt,
+								tTime,
 							})}
 						</tooltip.Trigger>
 						<tooltip.Content>

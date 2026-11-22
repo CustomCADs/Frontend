@@ -1,6 +1,7 @@
 import { Role } from '@customcads/react-sdk';
 import { Language } from '@/types/locale';
-import { Empty } from './common/empty';
+import { Time } from '@/types/units';
+import { Empty } from './empty';
 
 export type Common = {
 	'common.locales': Locales;
@@ -8,11 +9,14 @@ export type Common = {
 	'common.metrics': Metrics;
 	'common.loading': Loading;
 	'common.errors': Errors;
+	'common.time': Times;
 } & Empty;
 
 type Locales = Record<Language, string>;
 
 type Roles = Record<Role | 'Creator', string>;
+
+type Times = Record<Time | `${Time}_one` | `${Time}_other`, string>;
 
 type Loading = {
 	gallery: string;

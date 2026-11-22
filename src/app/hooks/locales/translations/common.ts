@@ -1,6 +1,6 @@
 import { useTranslation } from '../useTranslation';
 
-type Common = 'locales' | 'roles' | 'loading' | 'errors' | 'metrics';
+type Common = 'locales' | 'roles' | 'loading' | 'errors' | 'metrics' | 'time';
 export const useCommonTranslations = <N extends Common>(ns: N) =>
 	useTranslation(`common.${ns}`).t;
 
