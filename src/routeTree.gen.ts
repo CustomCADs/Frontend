@@ -16,6 +16,7 @@ import { Route as SharedResetPasswordRouteImport } from './routes/_shared/reset-
 import { Route as PublicTermsOfServiceRouteImport } from './routes/_public/terms-of-service'
 import { Route as PublicPrivacyPolicyRouteImport } from './routes/_public/privacy-policy'
 import { Route as PublicCartRouteImport } from './routes/_public/cart'
+import { Route as PrivatePurchasesRouteImport } from './routes/_private/purchases'
 import { Route as PrivateCheckoutRouteImport } from './routes/_private/checkout'
 import { Route as PrivateAccountRouteImport } from './routes/_private/account'
 import { Route as GuestRegisterRouteImport } from './routes/_guest/register'
@@ -57,6 +58,11 @@ const PublicCartRoute = PublicCartRouteImport.update({
   id: '/_public/cart',
   path: '/cart',
   getParentRoute: () => rootRouteImport,
+} as any)
+const PrivatePurchasesRoute = PrivatePurchasesRouteImport.update({
+  id: '/purchases',
+  path: '/purchases',
+  getParentRoute: () => PrivateRoute,
 } as any)
 const PrivateCheckoutRoute = PrivateCheckoutRouteImport.update({
   id: '/checkout',
@@ -106,6 +112,7 @@ export interface FileRoutesByFullPath {
   '/register': typeof GuestRegisterRoute
   '/account': typeof PrivateAccountRoute
   '/checkout': typeof PrivateCheckoutRoute
+  '/purchases': typeof PrivatePurchasesRoute
   '/cart': typeof PublicCartRoute
   '/privacy-policy': typeof PublicPrivacyPolicyRoute
   '/terms-of-service': typeof PublicTermsOfServiceRoute
@@ -121,6 +128,7 @@ export interface FileRoutesByTo {
   '/register': typeof GuestRegisterRoute
   '/account': typeof PrivateAccountRoute
   '/checkout': typeof PrivateCheckoutRoute
+  '/purchases': typeof PrivatePurchasesRoute
   '/cart': typeof PublicCartRoute
   '/privacy-policy': typeof PublicPrivacyPolicyRoute
   '/terms-of-service': typeof PublicTermsOfServiceRoute
@@ -138,6 +146,7 @@ export interface FileRoutesById {
   '/_guest/register': typeof GuestRegisterRoute
   '/_private/account': typeof PrivateAccountRoute
   '/_private/checkout': typeof PrivateCheckoutRoute
+  '/_private/purchases': typeof PrivatePurchasesRoute
   '/_public/cart': typeof PublicCartRoute
   '/_public/privacy-policy': typeof PublicPrivacyPolicyRoute
   '/_public/terms-of-service': typeof PublicTermsOfServiceRoute
@@ -156,6 +165,7 @@ export interface FileRouteTypes {
     | '/register'
     | '/account'
     | '/checkout'
+    | '/purchases'
     | '/cart'
     | '/privacy-policy'
     | '/terms-of-service'
@@ -171,6 +181,7 @@ export interface FileRouteTypes {
     | '/register'
     | '/account'
     | '/checkout'
+    | '/purchases'
     | '/cart'
     | '/privacy-policy'
     | '/terms-of-service'
@@ -187,6 +198,7 @@ export interface FileRouteTypes {
     | '/_guest/register'
     | '/_private/account'
     | '/_private/checkout'
+    | '/_private/purchases'
     | '/_public/cart'
     | '/_public/privacy-policy'
     | '/_public/terms-of-service'
@@ -260,6 +272,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/cart'
       preLoaderRoute: typeof PublicCartRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/_private/purchases': {
+      id: '/_private/purchases'
+      path: '/purchases'
+      fullPath: '/purchases'
+      preLoaderRoute: typeof PrivatePurchasesRouteImport
+      parentRoute: typeof PrivateRoute
     }
     '/_private/checkout': {
       id: '/_private/checkout'
@@ -337,11 +356,13 @@ const GuestRouteWithChildren = GuestRoute._addFileChildren(GuestRouteChildren)
 interface PrivateRouteChildren {
   PrivateAccountRoute: typeof PrivateAccountRoute
   PrivateCheckoutRoute: typeof PrivateCheckoutRoute
+  PrivatePurchasesRoute: typeof PrivatePurchasesRoute
 }
 
 const PrivateRouteChildren: PrivateRouteChildren = {
   PrivateAccountRoute: PrivateAccountRoute,
   PrivateCheckoutRoute: PrivateCheckoutRoute,
+  PrivatePurchasesRoute: PrivatePurchasesRoute,
 }
 
 const PrivateRouteWithChildren =

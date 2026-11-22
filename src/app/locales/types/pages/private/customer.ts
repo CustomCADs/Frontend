@@ -29,3 +29,16 @@ export type Checkout = {
 	'payment-success': string;
 	'payment-failed': string;
 };
+
+export type Purchases = {
+	title: string;
+	'original-product': string;
+	'track-shipment': string;
+	'cancel-shipment': string;
+	'download-cad': string;
+	'preview-cad': string;
+	'for-delivery': string;
+	'no-shipment': string;
+	'tip-cad': string;
+	'tip-shipment': string;
+};

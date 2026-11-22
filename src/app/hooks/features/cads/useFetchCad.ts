@@ -7,6 +7,7 @@ import * as queryOptions from './queryOptions';
 export const useFetchCad = (
 	cadId: DownloadRequest['id'] | undefined,
 	relationType: DownloadRequest['relationType'],
+	enabled?: boolean,
 ) => {
 	const [progress, setProgress] = useState(0);
 	const { mutateAsync: downloadUrl } = useMutation(
@@ -15,7 +16,7 @@ export const useFetchCad = (
 
 	const options = queryOptions.fetchCad({
 		keys: [cadId, relationType],
-		enabled: !!cadId,
+		enabled: enabled && !!cadId,
 		getDownloadUrl: () => downloadUrl({ id: cadId!, relationType }),
 		onProgress: (progress) => setProgress((prev) => prev + progress),
 	});

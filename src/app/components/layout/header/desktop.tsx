@@ -26,11 +26,13 @@ const Desktop = () => {
 						text={tHeader('gallery')}
 					/>
 					<CartIndicator text={tHeader('cart')} />
-					<CustomIcon
-						Icon={Luggage}
-						to='.'
-						text={tHeader('purchases')}
-					/>
+					{!is.guest && (
+						<CustomIcon
+							Icon={Luggage}
+							to='/purchases'
+							text={tHeader('purchases')}
+						/>
+					)}
 				</li>
 				<li className='absolute right-1/2 translate-x-1/2 flex justify-center animate-fade-in duration-200 delay-200'>
 					<Link
