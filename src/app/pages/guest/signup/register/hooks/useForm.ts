@@ -31,9 +31,7 @@ export const useForm = () => {
 
 	const formApi = useTanStackForm({
 		defaultValues,
-		onSubmit: async ({ value }) => {
-			await register(value);
-		},
+		onSubmit: ({ value }) => register(value),
 		validators: {
 			onChange: schema({ tErrors, tLabels }),
 		},
@@ -42,12 +40,6 @@ export const useForm = () => {
 
 	const { evaluateFields } = form.doFieldsHaveErrors<Data>(
 		(field) => formApi.getAllErrors().fields[field],
-		(field) =>
-			formApi.setFieldMeta(field, (field) => ({
-				...field,
-				isBlurred: true,
-				isTouched: true,
-			})),
 	);
 
 	const steps = generateSteps<Key, keyof Data>(
