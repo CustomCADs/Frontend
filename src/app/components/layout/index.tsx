@@ -3,6 +3,7 @@ import { useThemeSync } from '@/app/hooks/stores/useThemeSync';
 import { useAuthSync } from '@/app/hooks/stores/useAuthSync';
 import { useLocaleSync } from '@/app/hooks/stores/useLocaleSync';
 import { useCartSync } from '@/app/hooks/stores/useCartSync';
+import { useCurrencySync } from '@/app/hooks/stores/useCurrencySync';
 import { useRealTime } from '@/app/hooks/hubs/useRealTime';
 import { Toaster } from '../ui/sonner';
 import Header from './header';
@@ -13,6 +14,7 @@ const Layout = ({ children }: Children) => {
 	useAuthSync();
 	useLocaleSync();
 	useCartSync();
+	useCurrencySync();
 	useRealTime();
 
 	return (
