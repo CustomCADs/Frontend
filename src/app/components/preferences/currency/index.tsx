@@ -30,6 +30,7 @@ export const CurrencySelector = ({ placeholder }: Props) => {
 					Icon={Coins}
 					text={symbol ? `${current} (${symbol})` : current}
 					className='gap-x-2'
+					disableAutoHideText
 				/>
 			}
 			onSelect={currencyStore.setCurrent}

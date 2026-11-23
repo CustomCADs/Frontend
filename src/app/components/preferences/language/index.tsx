@@ -25,6 +25,7 @@ export const LanguageMenu = ({ placeholder }: Props) => {
 					Icon={Globe}
 					text={tLocales(language)}
 					className='gap-x-2'
+					disableAutoHideText
 				/>
 			}
 			onSelect={localeStore.setLanguage}
