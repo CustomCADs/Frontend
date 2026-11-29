@@ -1,0 +1,25 @@
+import { Common } from '../../types/common';
+
+export default {
+	year: '',
+	year_one: 'Преди {{count}} година',
+	year_other: 'Преди {{count}} години',
+	month: '',
+	month_one: 'Преди {{count}} месец',
+	month_other: 'Преди {{count}} месеца',
+	week: '',
+	week_one: 'Преди {{count}} седмица',
+	week_other: 'Преди {{count}} седмици',
+	day: '',
+	day_one: 'Преди {{count}} ден',
+	day_other: 'Преди {{count}} дена',
+	hour: '',
+	hour_one: 'Преди {{count}} час',
+	hour_other: 'Преди {{count}} часа',
+	minute: '',
+	minute_one: 'Преди {{count}} минута',
+	minute_other: 'Преди {{count}} минути',
+	second: '',
+	second_one: 'Преди {{count}} секунда',
+	second_other: 'Преди {{count}} секунди',
+} satisfies Common['common.time'];

@@ -14,7 +14,7 @@ export type Header = {
 	home: string;
 	gallery: string;
 	cart: string;
-	'your-cads': string;
+	purchases: string;
 	notifications: string;
 	preferences: string;
 	account: string;

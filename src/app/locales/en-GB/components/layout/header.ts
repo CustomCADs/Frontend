@@ -4,7 +4,7 @@ export default {
 	home: 'Home',
 	gallery: 'Gallery',
 	cart: 'Cart',
-	'your-cads': 'Your CADs',
+	purchases: 'Purchases',
 	notifications: 'Notifications',
 	account: 'Account',
 	preferences: 'Preferences',

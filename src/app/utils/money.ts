@@ -35,7 +35,10 @@ type FromBaseOptions = { money: number; to?: Currency; rates?: ExchangeRate[] };
 export const fromBase = ({ money, to, rates }: FromBaseOptions) => {
 	to = resolveCurrency(to);
 	if (rates) {
-		const { rate, symbol } = currencyToRate(rates, to) ?? EUR;
+		const result = currencyToRate(rates, to);
+		if (!result) return { money: money * EUR.rate, symbol: EUR.symbol };
+
+		const { rate, symbol } = result;
 		return { money: money * rate, symbol };
 	}
 

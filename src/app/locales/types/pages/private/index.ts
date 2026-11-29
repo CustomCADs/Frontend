@@ -7,4 +7,5 @@ export type Private = {
 	'pages.private.common.account.profile': common.MyAccountProfile;
 	'pages.private.common.account.access': common.MyAccountAccess;
 	'pages.private.customer.checkout': customer.Checkout;
+	'pages.private.customer.purchases': customer.Purchases;
 };

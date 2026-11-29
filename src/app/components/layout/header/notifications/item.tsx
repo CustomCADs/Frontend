@@ -2,11 +2,14 @@ import { useEffect } from 'react';
 import { Link } from '@tanstack/react-router';
 import { AllNotificationsResponse } from '@customcads/react-sdk';
 import { useNotificationSync } from '@/app/hooks/features/notifications/useNotificationSync';
+import { useCommonTranslations } from '@/app/hooks/locales/translations/common';
 import * as dateTime from '@/app/utils/date-time';
 
 type Props = { notification: AllNotificationsResponse };
 const NotificationItem = ({ notification }: Props) => {
 	const { read, open } = useNotificationSync({ notification });
+	const tTime = useCommonTranslations('time');
+
 	useEffect(() => {
 		read();
 	}, []);
@@ -27,7 +30,10 @@ const NotificationItem = ({ notification }: Props) => {
 				<span className='font-medium'>{notification.description}</span>
 			</Wrapper>
 			<span className='text-right italic px-2 py-1 text-xs text-muted-foreground rounded-md'>
-				{dateTime.formatRelative({ date: notification.createdAt })}
+				{dateTime.formatRelative({
+					date: notification.createdAt,
+					tTime,
+				})}
 			</span>
 		</div>
 	);

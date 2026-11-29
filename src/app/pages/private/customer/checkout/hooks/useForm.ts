@@ -80,7 +80,7 @@ export const useForm = () => {
 			});
 
 			updates.cart.clear();
-			await navigate({ to: '/cart' });
+			await navigate({ to: '/purchases' });
 		},
 		validators: {
 			onChange: schema({ tErrors, tLabels }),

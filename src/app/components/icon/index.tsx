@@ -9,11 +9,13 @@ type Props = LinkProps & {
 	clickable?: boolean;
 	onClick?: VoidFunction;
 	size?: number;
+	disableAutoHideText?: boolean;
 } & ClassName;
 const CustomIcon = ({
 	Icon,
 	text,
 	clickable = true,
+	disableAutoHideText = false,
 	size,
 	...props
 }: Props) => {
@@ -27,7 +29,9 @@ const CustomIcon = ({
 	return (
 		<Wrapper {...props} className={className}>
 			<Icon size={size} />
-			{text}
+			<span className={disableAutoHideText ? 'block' : 'hidden lg:block'}>
+				{text}
+			</span>
 		</Wrapper>
 	);
 };

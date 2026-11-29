@@ -1,0 +1,25 @@
+import { Common } from '../../types/common';
+
+export default {
+	year: '',
+	year_one: '{{count}} year ago',
+	year_other: '{{count}} years ago',
+	month: '',
+	month_one: '{{count}} month ago',
+	month_other: '{{count}} months ago',
+	week: '',
+	week_one: '{{count}} week ago',
+	week_other: '{{count}} weeks ago',
+	day: '',
+	day_one: '{{count}} day ago',
+	day_other: '{{count}} days ago',
+	hour: '',
+	hour_one: '{{count}} hour ago',
+	hour_other: '{{count}} hours ago',
+	minute: '',
+	minute_one: '{{count}} minute ago',
+	minute_other: '{{count}} minutes ago',
+	second: '',
+	second_one: '{{count}} second ago',
+	second_other: '{{count}} seconds ago',
+} satisfies Common['common.time'];

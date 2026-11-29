@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useNavigate } from '@tanstack/react-router';
 import { useMutation } from '@customcads/react-sdk';
 import { Children } from '@/types/react';
 import { form } from '@/lib/utils';
@@ -27,6 +28,7 @@ const DialogCheckout = ({ children }: Props) => {
 	});
 	const tCheckout = useCustomerTranslations('checkout');
 
+	const navigate = useNavigate();
 	const handleSubmit = async () => {
 		if (!stripe.isStripeLoaded) return;
 
@@ -38,6 +40,8 @@ const DialogCheckout = ({ children }: Props) => {
 			idempotencyKey: idempotencyKeys.purcahse,
 		});
 		updates.cart.clear();
+
+		navigate({ to: '/purchases' });
 	};
 
 	return (

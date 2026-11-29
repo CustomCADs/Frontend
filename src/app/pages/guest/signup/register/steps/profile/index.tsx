@@ -7,12 +7,12 @@ export const ProfileInfo = ({ form }: Props) => (
 		<div className='flex justify-center items-start gap-x-8'>
 			<div className='grid gap-2'>
 				<form.Field name='firstName'>
-					{(api) => <FormField api={api} />}
+					{(api) => <FormField api={api} optional />}
 				</form.Field>
 			</div>
 			<div className='grid gap-2'>
 				<form.Field name='lastName'>
-					{(api) => <FormField api={api} />}
+					{(api) => <FormField api={api} optional />}
 				</form.Field>
 			</div>
 		</div>
