@@ -2,6 +2,7 @@ import { useForm as useTanStackForm } from '@tanstack/react-form';
 import { useMutation } from '@customcads/react-sdk';
 import { FormFor } from '@/types/form';
 import { form } from '@/lib/utils';
+import { useCartTransfer } from "@/app/hooks/features/carts/useCartTransfer.ts";
 import { useFormTranslations } from '@/app/hooks/locales/translations/components';
 import { useForceLocaleRefresh } from '@/app/hooks/locales/useForceLocaleRefresh';
 import { useSignupTranslations } from '@/app/hooks/locales/translations/pages/guest';
@@ -24,8 +25,9 @@ export const useForm = () => {
 	const { mutateAsync: register, ...mutation } = useMutation(
 		({ identity }) => identity.register,
 	);
-	const tRegister = useSignupTranslations('register');
+	useCartTransfer();
 
+	const tRegister = useSignupTranslations('register');
 	const tErrors = useFormTranslations('errors');
 	const tLabels = useFormTranslations('labels');
 
