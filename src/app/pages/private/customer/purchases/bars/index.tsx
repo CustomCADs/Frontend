@@ -79,7 +79,7 @@ const Bars = ({ children }: Children) => {
 				<div className='overflow-hidden flex flex-col lg:flex-row justify-center items-center gap-x-8 lg:gap-x-16 gap-y-8'>
 					<article>
 						<DeliveryToggle
-							value={search.delivery ?? 'off'}
+							value={search.delivery ?? ''}
 							onChange={(delivery) =>
 								navigate({
 									search: (prev) => ({ ...prev, delivery }),
