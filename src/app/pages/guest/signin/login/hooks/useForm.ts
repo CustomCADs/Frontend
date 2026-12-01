@@ -1,4 +1,4 @@
-import { useNavigate } from '@tanstack/react-router';
+import { useNavigate, useLocation } from '@tanstack/react-router';
 import { useForm as useTanStackForm } from '@tanstack/react-form';
 import { useMutation } from '@customcads/react-sdk';
 import { form } from '@/lib/utils';
@@ -27,6 +27,7 @@ export const useForm = () => {
 	const { reset: resetAuth } = useAuthStore();
 
 	const navigate = useNavigate();
+	const { search } = useLocation();
 
 	const tErrors = useFormTranslations('errors');
 	const tLabels = useFormTranslations('labels');
@@ -39,7 +40,7 @@ export const useForm = () => {
 			resetAuth();
 			resetNotifications();
 
-			navigate({ to: '/' });
+			navigate({ to: search.redirectUrl ?? '/' });
 		},
 		validators: {
 			onChange: schema({ tErrors, tLabels }),

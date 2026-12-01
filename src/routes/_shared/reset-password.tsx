@@ -17,8 +17,7 @@ export const Route = createFileRoute('/_shared/reset-password')({
 			if (email === account.email) return;
 		} catch {} // user's probably unauthenticated
 
-		const is = auth.is();
-		if (!is.guest) throw redirect({ to: '/' });
+		if (!auth.is().guest) throw redirect({ to: '/' });
 	},
 	head: () => ({ meta: [{ title: 'CustomCADs | Reset Password' }] }),
 });

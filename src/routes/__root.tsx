@@ -5,6 +5,7 @@ import {
 	Scripts,
 	createRootRouteWithContext,
 } from '@tanstack/react-router';
+import z from 'zod';
 import { AppError } from '@/types/errors';
 import { RouterContext } from '@/router';
 import { cn } from '@/lib/utils';
@@ -24,6 +25,9 @@ if (!import.meta.env.DEV) {
 i18n.initialize();
 
 export const Route = createRootRouteWithContext<RouterContext>()({
+	validateSearch: z.object({
+		redirectUrl: z.string().optional(),
+	}),
 	head: () => {
 		const links: AnyRouteMatch['links'] = [];
 		if (cssUrl) links.push({ rel: 'stylesheet', href: cssUrl });
