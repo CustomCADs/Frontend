@@ -3,7 +3,7 @@ export const toSpacedPascalCase = (value: string): string => {
 
 	const tokens = value.split(' ');
 	if (tokens.length === 1)
-		return `${value[0]}${value.slice(1).toLowerCase()}`;
+		return `${value[0].toUpperCase()}${value.slice(1).toLowerCase()}`;
 
 	return `${tokens.map(toSpacedPascalCase).join(' ')}`;
 };

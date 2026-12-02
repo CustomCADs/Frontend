@@ -20,6 +20,24 @@ describe('Get Type utility tests', () => {
 			},
 		);
 
+		it.each([
+			{extension:'.glb', contentType: 'model/gltf-binary'},
+			{extension: '.stl', contentType: 'model/stl'},
+			{extension:'obj', contentType: 'application/octet-stream'}
+		] as const)(
+			'should return compute content type from extension when type is missing',
+			({extension, contentType}) => {
+				// Arrange
+				const MOCK_FILE = new File([], `mock-file${extension}`);
+
+				// Act
+				const type = src.getCadContentType(MOCK_FILE);
+
+				// Assert
+				expect(type).toEqual(contentType);
+			},
+		);
+
 		it('should return application/octet-stream when file type not allowed', () => {
 			// Arrange
 			const MOCK_FILE = new File([], 'mock-file.mf', {
