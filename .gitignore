@@ -13,8 +13,8 @@ count.txt
 todos.json
 .vscode
 .idea
-.env
-.env.*
+.env*
 certs/
 *.gen.ts
 project.inlang
+coverage/
