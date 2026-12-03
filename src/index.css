@@ -6,17 +6,15 @@
 
 body {
     @apply m-0;
-    font-family:
-        -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-        'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-        sans-serif;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
 }
 
 code {
-    font-family:
-        source-code-pro, Menlo, Monaco, Consolas, 'Courier New', monospace;
+    font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New', monospace;
 }
 
 :root {
@@ -203,24 +201,31 @@ code {
     * {
         @apply border-border outline-ring/50;
     }
+
     body {
         @apply bg-background text-foreground;
     }
+
     .maplibregl-popup-content {
         @apply bg-transparent! shadow-none! p-0! rounded-none!;
     }
+
     .maplibregl-popup-tip {
         @apply hidden!;
     }
+
     .maplibregl-ctrl-attrib {
         @apply bg-background! text-muted-foreground! border-border! rounded-md! border! shadow-sm!;
     }
+
     .maplibregl-ctrl-attrib a {
         @apply text-muted-foreground!;
     }
+
     .maplibregl-ctrl-attrib a:hover {
         @apply text-foreground!;
     }
+
     .maplibregl-ctrl-attrib-button {
         @apply bg-transparent! dark:invert;
     }
@@ -238,8 +243,7 @@ code {
 
     .animate-fade-in {
         opacity: 0;
-        animation: fade-in var(--tw-duration, 1s) ease-in-out
-            var(--tw-animation-delay, 0s) forwards;
+        animation: fade-in var(--tw-duration, 1s) ease-in-out var(--tw-animation-delay, 0s) forwards;
     }
 
     /* Chrome, Edge, Safari */
@@ -270,6 +274,7 @@ code {
     .no-scrollbar::-webkit-scrollbar {
         display: none; /* Chrome, Safari, and Opera */
     }
+
     .no-scrollbar {
         -ms-overflow-style: none; /* IE and Edge */
         scrollbar-width: none; /* Firefox */
@@ -280,6 +285,7 @@ code {
         -webkit-appearance: none;
         margin: 0;
     }
+
     input[type='number'].no-spinbox {
         appearance: textfield;
         -moz-appearance: textfield;

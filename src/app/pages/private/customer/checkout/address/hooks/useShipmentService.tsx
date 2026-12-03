@@ -5,13 +5,17 @@ import { useCheckoutFormContext } from '@/app/contexts/checkout';
 
 const useShipmentService = () => {
 	const { form } = useCheckoutFormContext();
-
 	const { destination, country, site, officeId } = useSelector(
 		form.store,
 		({ values }) => values,
 	);
 
-	const { data: calculations, error } = useQuery(
+	const has = {
+		address: destination === 'address' && !!(country && site),
+		office: destination === 'office' && !!officeId,
+	};
+
+	const { data, isFetching, error } = useQuery(
 		({ activeCarts }) =>
 			activeCarts.calculateShipment({
 				destination,
@@ -19,17 +23,19 @@ const useShipmentService = () => {
 				site,
 				officeId,
 			}),
-		!!(country && site) || !!officeId,
+		has.address || has.office,
 	);
 
 	useEffect(() => {
-		if (calculations?.length) {
-			const [{ service }] = calculations;
+		if (isFetching) {
+			form.setFieldValue('shipmentService', '');
+		} else if (data?.length) {
+			const [{ service }] = data;
 			form.setFieldValue('shipmentService', service);
 		}
-	}, [calculations]);
+	}, [isFetching, data]);
 
-	return error;
+	return { error, isFetching };
 };
 
 export default useShipmentService;

@@ -8,7 +8,6 @@ import * as calculate3D from '@/app/utils/calculate-3D';
 
 export const useEditorThreeJS = (cadId: string) => {
 	const refs = {
-		originalScale: useRef<THREE.Vector3>(new THREE.Vector3(0, 0, 0)),
 		cad: useRef<THREE.Group>(null),
 		lastTextures: useRef<Map<THREE.Object3D, string>>(new Map()),
 	};
@@ -16,7 +15,6 @@ export const useEditorThreeJS = (cadId: string) => {
 
 	const update = {
 		scene: (cad: THREE.Group) => {
-			refs.originalScale.current = cad.scale.clone();
 			refs.cad.current = cad;
 
 			const size = boxSize(refs.cad.current);
@@ -45,11 +43,6 @@ export const useEditorThreeJS = (cadId: string) => {
 
 			const cost = calculate3D.costEUR(weight, euroPerKg);
 			actions.set.cost(cost);
-
-			if (refs.cad.current) {
-				refs.cad.current.scale.copy(refs.originalScale.current);
-				refs.cad.current.scale.multiplyScalar(scale);
-			}
 		},
 	};
 

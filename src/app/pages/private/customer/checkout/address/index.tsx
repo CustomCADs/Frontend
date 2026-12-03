@@ -1,7 +1,9 @@
 import { useSelector } from '@tanstack/react-store';
+import { cn } from '@/lib/utils';
 import { useCheckoutFormContext } from '@/app/contexts/checkout';
 import FormField from '@/app/components/fields/field';
 import { Error } from '@/app/components/form/error';
+import Loader from '@/app/components/loading';
 import useShipmentService from './hooks/useShipmentService';
 import OfficeLocator from './to-office';
 import AddressLocator from './to-address';
@@ -12,7 +14,7 @@ const Address = () => {
 		form.store,
 		({ values: x }) => x.destination,
 	);
-	const error = useShipmentService();
+	const { error, isFetching } = useShipmentService();
 
 	return (
 		<div className='flex flex-col justify-center gap-y-8'>
@@ -28,6 +30,9 @@ const Address = () => {
 					)}
 				</form.Field>
 			</div>
+			<span className={cn('self-center', isFetching ? '' : 'invisible')}>
+				<Loader className='size-6' />
+			</span>
 			{error && <Error message={error} />}
 		</div>
 	);

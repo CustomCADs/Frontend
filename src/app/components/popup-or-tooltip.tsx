@@ -7,6 +7,8 @@ type Props =
 			content: React.ReactNode;
 			tip?: string;
 			disabled?: boolean;
+			title?: string;
+			description?: string;
 	  }
 	| {
 			mode: 'tooltip';
@@ -32,8 +34,14 @@ const PopupOrTooltip = ({ trigger, disabled, ...props }: Props) => {
 		return (
 			<dialog.Root>
 				<dialog.Trigger disabled={disabled}>{trigger}</dialog.Trigger>
-				<dialog.Content className='bg-card min-w-[80vw] h-[80vh] p-8'>
-					{props.content}
+				<dialog.Content className='flex flex-col content-between bg-card min-w-[80vw] h-[80vh] p-8'>
+					<dialog.Title className='text-center'>
+						{props.title}
+					</dialog.Title>
+					<div className='grow'>{props.content}</div>
+					<dialog.Description className='text-center hidden'>
+						{props.description}
+					</dialog.Description>
 				</dialog.Content>
 			</dialog.Root>
 		);

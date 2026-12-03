@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 
 export const useIsMobile = (mobileBreakpoint?: number) => {
 	const [isMobile, setIsMobile] = useState<boolean | undefined>(undefined);
-	const breakpoint = mobileBreakpoint ?? 768;
+	const breakpoint = mobileBreakpoint ?? 824;
 
 	useEffect(() => {
 		if (getEnv().isServer) return;

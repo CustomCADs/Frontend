@@ -1,7 +1,7 @@
 import { useQuery } from '@customcads/react-sdk';
 import { getCadType } from '@/lib/cad';
 import { useFetchCad } from '@/app/hooks/features/cads/useFetchCad';
-import { useTextures } from '@/app/hooks/features/materials/useTextures.ts';
+import { useTextures } from '@/app/hooks/features/materials/useTextures';
 import Loader from '@/app/components/loading';
 import CartThreeJS from './threejs';
 

@@ -81,6 +81,8 @@ const Cad = (props: Props) => {
 				}
 				tip={tPurchases('tip-cad')}
 				disabled={props.block}
+				title='CAD Preview'
+				description='Renders the 3D Model in a Dialog window'
 			/>
 		</>
 	);

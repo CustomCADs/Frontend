@@ -45,7 +45,7 @@ const Empty = ({ media, title, description, link }: Props) => {
 				{link && (
 					<tooltip.Root>
 						<tooltip.Trigger>
-							<Button disabled={disabled}>
+							<Button tag='span' disabled={disabled}>
 								<Link to='/gallery'>{tEmpty('link')}</Link>
 							</Button>
 						</tooltip.Trigger>

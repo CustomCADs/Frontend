@@ -4,17 +4,18 @@ import PopupOrTooltip from '@/app/components/popup-or-tooltip';
 import { Button } from '@/app/components/ui';
 
 const getSpeedyLink = (referenceId?: string) =>
+	referenceId &&
 	`https://www.speedy.bg/en/track-shipment?shipmentNumber=${referenceId}`;
 
 type Props = { shipmentId: string; paid: boolean };
 const Shipment = ({ shipmentId, paid }: Props) => {
 	const { data: shipment } = useQuery(
 		({ shipments }) => shipments.single({ id: shipmentId }),
-		!!paid,
+		paid,
 	);
 	const { data: reference } = useQuery(
 		({ shipments }) => shipments.reference({ shipmentId }),
-		!!paid,
+		paid,
 	);
 
 	const { mutateAsync: cancelAsync } = useMutation(
@@ -33,6 +34,7 @@ const Shipment = ({ shipmentId, paid }: Props) => {
 		cancelled: shipment?.status === 'Cancelled',
 		delivered: shipment?.status === 'Delivered',
 	};
+	const disabled = !paid || is.cancelled;
 
 	return (
 		<div className='flex items-center gap-x-4'>
@@ -40,9 +42,10 @@ const Shipment = ({ shipmentId, paid }: Props) => {
 				mode='tooltip'
 				trigger={
 					<Button
+						tag='span'
 						variant='link'
 						className='bg-card'
-						disabled={!paid || is.cancelled}
+						disabled={disabled}
 					>
 						<a href={getSpeedyLink(reference?.id)} target='_blank'>
 							{tPurchases('track-shipment')}
@@ -50,21 +53,22 @@ const Shipment = ({ shipmentId, paid }: Props) => {
 					</Button>
 				}
 				tip={tPurchases('tip-shipment')}
-				disabled={!paid || is.cancelled}
+				disabled={disabled}
 			/>
 			<PopupOrTooltip
 				mode='tooltip'
 				trigger={
 					<Button
+						tag='span'
 						variant='destructive'
 						onClick={cancel}
-						disabled={!paid || is.cancelled || is.delivered}
+						disabled={disabled || is.delivered}
 					>
 						{tPurchases('cancel-shipment')}
 					</Button>
 				}
 				tip={tPurchases('tip-shipment')}
-				disabled={!paid || is.cancelled}
+				disabled={disabled}
 			/>
 		</div>
 	);
