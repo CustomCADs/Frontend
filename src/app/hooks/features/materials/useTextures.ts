@@ -3,56 +3,61 @@ import { useMutation, useQuery } from '@customcads/react-sdk';
 import { fetchFile } from '@/lib/utils';
 import type { Material } from '@/app/types/printing';
 
+let lastMap: Record<string, Material> = {};
 export const useTextures = (enabled?: boolean) => {
-	const [map, setMap] = useState<Record<string, Material>>({});
+	const [map, setMap] = useState<Record<string, Material>>(lastMap);
 	const { mutateAsync: bulkDownload } = useMutation(
 		({ images }) => images.bulkDownload,
 	);
 
-	const { data: materialsData } = useQuery(
+	const { data: materials } = useQuery(
 		({ materials }) => materials.all,
 		enabled,
 	);
 
 	useEffect(() => {
-		if (materialsData) {
-			const fetchTextures = async () => {
-				const downloads = await bulkDownload({
-					ids: materialsData.map((x) => x.textureId),
-					relationType: 'Material',
-				});
+		if (!materials) return;
+		let cancelled = false;
 
-				const materials = materialsData
-					.map((m, i) => ({ material: m, download: downloads[i] }))
-					.map(async ({ material: data, download }) => {
-						const { response } = await fetchFile(download);
+		const fetchTextures = async () => {
+			const downloads = await bulkDownload({
+				ids: materials.map((x) => x.textureId),
+				relationType: 'Material',
+			});
 
-						return {
-							id: data.id,
-							density: data.density,
-							euroPerKg: data.cost,
-							blobUrl: URL.createObjectURL(await response.blob()),
-						};
-					});
+			const newMap = await Promise.all(
+				materials.map(async (data, i) => {
+					const { response } = await fetchFile(downloads[i]);
 
-				const newMap = await Promise.all(materials);
-				setMap((prevMap) => {
-					const updatedMap = { ...prevMap };
-					newMap.forEach(({ id, density, euroPerKg, blobUrl }) => {
-						updatedMap[id] = { density, euroPerKg, blobUrl };
-					});
-					return updatedMap;
-				});
-			};
-			fetchTextures();
-		}
+					return {
+						id: data.id,
+						density: data.density,
+						euroPerKg: data.cost,
+						blobUrl: URL.createObjectURL(await response.blob()),
+					};
+				}),
+			);
+
+			if (cancelled) {
+				newMap.forEach(({ blobUrl }) => URL.revokeObjectURL(blobUrl));
+				return;
+			}
+
+			const updatedMap = { ...lastMap };
+			newMap.forEach(({ id, density, euroPerKg, blobUrl }) => {
+				// if (updatedMap[id]) URL.revokeObjectURL(updatedMap[id].blobUrl);
+				updatedMap[id] = { density, euroPerKg, blobUrl };
+			});
+
+			lastMap = updatedMap;
+			setMap(updatedMap);
+		};
+		fetchTextures();
 
 		return () => {
-			Object.values(map)
-				.map((x) => x.blobUrl)
-				.forEach(URL.revokeObjectURL);
+			cancelled = true;
 		};
-	}, [materialsData]);
+	}, [materials]);
 
 	return map;
 };

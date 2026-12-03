@@ -8,21 +8,26 @@ import { Button } from '@/app/components/ui';
 import Preview from '@/app/components/cad';
 import PopupOrTooltip from '@/app/components/popup-or-tooltip';
 
-type Props = { cadId: string; name: string; block: boolean };
-const Cad = ({ cadId, name, block }: Props) => {
+type Props = {
+	cadId: string;
+	customizationId: string | null;
+	name: string;
+	block: boolean;
+};
+const Cad = (props: Props) => {
 	const [shouldFetch, setShouldFetch] = useState(false);
-	const enableFetch = () => !block && setShouldFetch(true);
+	const enableFetch = () => !props.block && setShouldFetch(true);
 
 	const [shouldDownload, setShouldDownload] = useState(false);
 	const triggerDownload = () => {
-		if (block) return;
+		if (props.block) return;
 		enableFetch();
 		setShouldDownload(true);
 	};
 
-	const { blobUrl } = useFetchCad(cadId, 'PurchasedCart', shouldFetch);
+	const { blobUrl } = useFetchCad(props.cadId, 'PurchasedCart', shouldFetch);
 	const { data: cad } = useQuery(
-		({ cads }) => cads.single({ id: cadId }),
+		({ cads }) => cads.single({ id: props.cadId }),
 		shouldFetch,
 	);
 
@@ -31,10 +36,10 @@ const Cad = ({ cadId, name, block }: Props) => {
 			setShouldDownload(false);
 			file.download({
 				url: blobUrl,
-				name: `${name}.${getCadType(cad.contentType as never)}`,
+				name: `${props.name}.${getCadType(cad.contentType as never)}`,
 			});
 		}
-	}, [block, shouldDownload, cad, blobUrl]);
+	}, [props.block, shouldDownload, cad, blobUrl]);
 
 	const tPurchases = useCustomerTranslations('purchases');
 
@@ -48,13 +53,13 @@ const Cad = ({ cadId, name, block }: Props) => {
 						size='sm'
 						variant='success'
 						onClick={triggerDownload}
-						disabled={block}
+						disabled={props.block}
 					>
 						{tPurchases('download-cad')}
 					</Button>
 				}
 				tip={tPurchases('tip-cad')}
-				disabled={block}
+				disabled={props.block}
 			/>
 
 			<PopupOrTooltip
@@ -64,18 +69,18 @@ const Cad = ({ cadId, name, block }: Props) => {
 						tag='span'
 						size='sm'
 						onMouseEnter={enableFetch}
-						disabled={block}
+						disabled={props.block}
 					>
 						{tPurchases('preview-cad')}
 					</Button>
 				}
 				content={
 					<aside className='bg-popover w-full h-full rounded-xl overflow-clip'>
-						<Preview cadId={cadId} type='purchase' />
+						<Preview type='cart' {...props} />
 					</aside>
 				}
 				tip={tPurchases('tip-cad')}
-				disabled={block}
+				disabled={props.block}
 			/>
 		</>
 	);

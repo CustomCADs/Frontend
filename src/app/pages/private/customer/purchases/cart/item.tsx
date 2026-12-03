@@ -69,7 +69,7 @@ const Item = ({ item, paid }: Props) => {
 					</div>
 				</article>
 				<article className='flex justify-between items-center'>
-					<Cad cadId={item.cadId} name={product.name} block={!paid} />
+					<Cad name={product.name} block={!paid} {...item} />
 				</article>
 			</footer>
 		</section>
