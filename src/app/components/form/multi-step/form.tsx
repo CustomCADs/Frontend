@@ -6,7 +6,6 @@ import Indicator from './indicator';
 
 type Props<K, F> = Children & {
 	steps: { all: Array<Step<K, F>>; current: Step<K, F> };
-	canMoveNext?: boolean;
 	move: {
 		next: VoidFunction;
 		prev: VoidFunction;
@@ -16,15 +15,18 @@ type Props<K, F> = Children & {
 		next: string;
 		submit: string;
 	};
+	canMoveNext?: boolean;
+	submitDisabled?: boolean;
 	onSubmit: (e: React.SubmitEvent<HTMLFormElement>) => void;
 };
 // eslint-disable-next-line func-style
 function MultiStepForm<K, F>({
 	children,
 	steps,
-	canMoveNext,
 	move,
 	text,
+	canMoveNext,
+	submitDisabled,
 	onSubmit,
 }: Props<K, F>) {
 	const is = {
@@ -76,6 +78,7 @@ function MultiStepForm<K, F>({
 					variant='default'
 					type='submit'
 					className='w-7/15 py-6 text-lg'
+					disabled={submitDisabled}
 					hidden={!is.last}
 				>
 					{text?.submit}

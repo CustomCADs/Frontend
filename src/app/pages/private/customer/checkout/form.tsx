@@ -28,12 +28,13 @@ const CheckoutForm = () => {
 					<MultiStepForm
 						steps={{ all: steps, current }}
 						move={move}
-						canMoveNext={move.canMoveNext}
 						text={{
 							back: tCheckout('back'),
 							next: tCheckout('next'),
 							submit: tCheckout(PAYMENT_BTN[status]),
 						}}
+						canMoveNext={move.canMoveNext}
+						submitDisabled={status !== 'awaiting'}
 						onSubmit={handleSubmit}
 					>
 						<Step step={current.key} />

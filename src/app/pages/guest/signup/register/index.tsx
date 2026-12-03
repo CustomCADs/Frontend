@@ -14,7 +14,10 @@ export type Key = 'role' | 'profile' | 'creds';
 
 const Register = () => {
 	const { steps, handleSubmit, current, move, ...rest } = useForm();
-	const values = useSelector(rest.form.store, (state) => state.values);
+	const { values, isSubmitted } = useSelector(rest.form.store, (state) => ({
+		values: state.values,
+		isSubmitted: state.isSubmitted,
+	}));
 
 	const tRegister = useSignupTranslations('register');
 	const { title, description } = mapStepMetadata<Key>(
@@ -40,6 +43,7 @@ const Register = () => {
 							submit: tRegister('submit'),
 						}}
 						onSubmit={handleSubmit}
+						submitDisabled={isSubmitted}
 					>
 						<SSO
 							role={values.role}
