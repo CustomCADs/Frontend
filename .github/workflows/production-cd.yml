@@ -22,7 +22,7 @@ jobs:
         run: npm ci
 
       - name: Update Wrangler configs
-        run: sed -i "s/:local/:production/" wrangler.jsonc
+        run: ./update-wrangler.sh -e production
 
       - name: Build source code
         run: npm run build:prod
