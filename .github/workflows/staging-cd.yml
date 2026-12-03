@@ -1,4 +1,4 @@
-name: Continuous Deployment pipeline
+name: Continuous Deployment pipeline (Staging)
 
 on:
   push:
@@ -6,7 +6,7 @@ on:
       - release/*
 
 jobs:
-  continuous-integration:
+  continuous-deployment-staging:
     runs-on: ubuntu-latest
 
     steps:
@@ -31,5 +31,8 @@ jobs:
           VITE_API_VERSION: ${{ secrets.STAGING_API_VERSION }}
           VITE_STRIPE_PUBLISHABLE_KEY: ${{ secrets.STAGING_STRIPE_PUBLISHABLE_KEY }}
 
-      - name: Deploy via Wrangler
-        run: npm run deploy
+      - name: Deploy Worker via Wrangler
+        uses: cloudflare/wrangler-action@v4
+        with:
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}

@@ -1,4 +1,4 @@
-name: Continuous Deployment pipeline
+name: Continuous Deployment pipeline (Production)
 
 on:
   push:
@@ -6,7 +6,7 @@ on:
       - main
 
 jobs:
-  continuous-integration:
+  continuous-deployment-production:
     runs-on: ubuntu-latest
 
     steps:
@@ -31,5 +31,8 @@ jobs:
           VITE_API_VERSION: ${{ secrets.PRODUCTION_API_VERSION }}
           VITE_STRIPE_PUBLISHABLE_KEY: ${{ secrets.PRODUCTION_STRIPE_PUBLISHABLE_KEY }}
 
-      - name: Deploy via Wrangler
-        run: npm run deploy
+      - name: Deploy Worker via Wrangler
+        uses: cloudflare/wrangler-action@v4
+        with:
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
