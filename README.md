@@ -1,11 +1,11 @@
 # 🎨 CustomCADs — Frontend
 
 The frontend of CustomCADs, built with **TanStack Start+ React + TypeScript + Vite**, provides a dynamic, responsive interface for exploring, purchasing, and commissioning 3D CAD models.  
-It’s designed to integrate seamlessly with the [**CustomCADs Backend**](https://github.com/NinjataWRLD/CustomCADs-Backend), offering real-time updates, notifications, and a polished user experience.
+It’s designed to integrate seamlessly with the [**CustomCADs Backend**](https://github.com/CustomCADs/Backend), offering real-time updates, notifications, and a polished user experience.
 
 ## 🚀 Setup
 
-Follow these steps to get the **CustomCADs Frontend** running locally:
+Follow these steps to get the [**CustomCADs Frontend**](https://github.com/CustomCADs/Frontend) running locally:
 
 1. **Install dependencies**
 ```bash
@@ -23,6 +23,7 @@ openssl req -x509 -newkey rsa:4096 -nodes \
   -subj "/CN=localhost" \
   -addext "subjectAltName = DNS:localhost, IP:127.0.0.1"
 ```
+Or try to let the default `vite.config.ts` behavior do it for you (using the command above)
 
 3. **Trust the certificate in your browser**
 
@@ -36,9 +37,6 @@ npm run dev
 ```
 
 Your frontend should now be accessible at [https://localhost:5173](https://localhost:5173) with HTTPS enabled.
-
-## Setup
-Run `npm i`, then generate an HTTPS certificate (e.g. via `openssl req -x509 -newkey rsa:4096 -nodes -keyout certs/key.pem -out certs/cert.pem -days 365 -subj "/CN=localhost"`), then import that certificate to your browser (e.g. at `chrome://certificate-manager/` for Chrome, and finally run `npm run dev`)
 
 ---
 
@@ -86,7 +84,7 @@ Run `npm i`, then generate an HTTPS certificate (e.g. via `openssl req -x509 -ne
 ## 📂 Directory Structure
 
 ```plaintext
-CustomCADs-Frontend/
+Frontend/
 ├── eslint-cofnigs/     # ESLint
 ├── public/             # SEO & Assets
 ├── src/

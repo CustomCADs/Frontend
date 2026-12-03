@@ -2,6 +2,7 @@ node_modules
 .DS_Store
 dist
 dist-ssr
+.wrangler
 *.local
 count.txt
 .env
@@ -11,7 +12,9 @@ count.txt
 .vinxi
 todos.json
 .vscode
-.env
-.env.*
+.idea
+.env*
 certs/
 *.gen.ts
+project.inlang
+coverage/

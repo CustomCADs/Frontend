@@ -1,0 +1,38 @@
+name: Continuous Deployment pipeline (Production)
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  continuous-deployment-production:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v3
+        with:
+          node-version: "22.x"
+
+      - name: Install packages
+        run: npm ci
+
+      - name: Update Wrangler configs
+        run: ./update-wrangler.sh -e production
+
+      - name: Build source code
+        run: npm run build:prod
+        env:
+          VITE_API_URL: ${{ secrets.PRODUCTION_API_URL }}
+          VITE_API_VERSION: ${{ secrets.PRODUCTION_API_VERSION }}
+          VITE_STRIPE_PUBLISHABLE_KEY: ${{ secrets.PRODUCTION_STRIPE_PUBLISHABLE_KEY }}
+
+      - name: Deploy Worker via Wrangler
+        uses: cloudflare/wrangler-action@v4
+        with:
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}

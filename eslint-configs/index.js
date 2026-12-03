@@ -10,7 +10,7 @@ export const getEslintConfig = (__dirname) => [
 		},
 	},
 	{
-		files: ['**/*.ts', '**/*.tsx'],
+		files: ['src/**/*.ts', 'src/**/*.tsx'],
 		languageOptions: {
 			...languageOptions,
 			parserOptions: {

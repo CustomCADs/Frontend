@@ -1,39 +1,44 @@
 /// <reference types="vitest/config" />
-import { defineConfig } from 'vite';
-import { tanstackStart } from '@tanstack/react-start/plugin/vite';
-import viteReact from '@vitejs/plugin-react';
-import viteTsConfigPaths from 'vite-tsconfig-paths';
-import tailwindcss from '@tailwindcss/vite';
-import fs from 'fs';
-import path from 'path';
+import * as vite from 'vite';
+import * as vitePlugins from './vite.plugins';
+import * as viteHelper from './vite.helper';
 
-const config = defineConfig({
+export default vite.defineConfig(({ mode }) => ({
 	plugins: [
-		viteTsConfigPaths({
-			projects: ['./tsconfig.json'],
-		}),
-		tailwindcss(),
-		tanstackStart({
-			spa: {
-				enabled: true,
-			},
-		}),
-		viteReact(),
+		vitePlugins.tanstackStart({ mode }),
+		vitePlugins.react(),
+		vitePlugins.tailwindcss(),
+		vitePlugins.cloudflare({ enable: mode !== 'test' }),
 	],
-	server: {
-		port: 5173,
-		https: {
-			key: fs.readFileSync(path.resolve(__dirname, 'certs/key.pem')),
-			cert: fs.readFileSync(path.resolve(__dirname, 'certs/cert.pem')),
-		},
-	},
-	build: {
-		assetsInlineLimit: 0,
-	},
+	build: { assetsInlineLimit: 0 },
 	test: {
 		globals: true,
 		environment: 'jsdom',
+		coverage: {
+			provider: 'v8',
+			reporter: ['text', 'html'],
+			include: ['src/lib/**/*.{ts,tsx,js,jsx}', 'src/app/utils/**/*.{ts,tsx}'],
+			exclude: [
+				'src/**/*.d.ts',
+				'src/**/index.ts',
+				'src/**/*.test.*',
+				'src/**/*.spec.*',
+				'src/lib/cad/**/**.ts',
+				'src/lib/isomorphic/**/**.ts',
+				'src/lib/hubs/**/**.ts',
+				'src/lib/utils/tooling/**/**.ts',
+				'src/app/utils/page.ts',
+				'src/app/utils/calculate-3D.ts',
+			],
+			thresholds: {
+				perFile: true,
+				lines: 100,
+				functions: 100,
+				branches: 100,
+				statements: 100,
+			},
+		},
 	},
-});
-
-export default config;
+	server: viteHelper.server({ mode }),
+	resolve: { tsconfigPaths: true },
+}));

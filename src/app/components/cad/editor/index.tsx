@@ -1,0 +1,49 @@
+import { useQuery } from '@customcads/react-sdk';
+import { AppError } from '@/types/errors';
+import { getCadType } from '@/lib/cad';
+import { useEditorStore } from '@/app/hooks/stores/useEditorStore';
+import { useFetchCad } from '@/app/hooks/features/cads/useFetchCad';
+import { useTextures } from '@/app/hooks/features/materials/useTextures';
+import Loader from '@/app/components/loading';
+import EditorThreeJS from './threejs';
+
+type Props = { cadId: string };
+const EditorCad = ({ cadId }: Props) => {
+	const { blobUrl, progress } = useFetchCad(cadId, 'Product');
+	const { data: cad } = useQuery(({ cads }) => cads.single({ id: cadId }));
+
+	const materialId = useEditorStore(cadId, (state) => state.materialId);
+	const textures = useTextures(true);
+	const texture = textures[materialId];
+
+	if (Object.keys(textures).length > 0 && !texture)
+		throw new AppError({
+			title: 'Texture Error',
+			message: 'An error occured during the Rendering process',
+			tip: 'Reload this page or clear your browser cache.',
+		});
+
+	if (!cad || !blobUrl || !texture) {
+		return <Loader progress={progress} isCad />;
+	}
+
+	return (
+		<div className='h-full w-full'>
+			<EditorThreeJS
+				texture={texture}
+				cad={{
+					id: cadId,
+					blobUrl: blobUrl,
+					type: getCadType(cad.contentType as never),
+					coords: {
+						cam: cad.camCoordinates,
+						pan: cad.panCoordinates,
+					},
+					volume: cad.volume,
+				}}
+			/>
+		</div>
+	);
+};
+
+export default EditorCad;

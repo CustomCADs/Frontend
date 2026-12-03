@@ -1,26 +1,28 @@
 import { createRouter } from '@tanstack/react-router';
 import { setupRouterSsrQueryIntegration } from '@tanstack/react-router-ssr-query';
-import * as TanstackQuery from '@/app/integrations/tanstack-query';
 import { routeTree } from '@/routeTree.gen';
+import * as TanstackQuery from '@/app/integrations/tanstack-query';
+import { setupApi } from '@/app/integrations/customcads-axios';
 
 export type RouterContext = ReturnType<typeof TanstackQuery.getContext>;
 
 export const getRouter = () => {
 	const queryContext = TanstackQuery.getContext();
+	setupApi();
 
 	const router = createRouter({
 		routeTree,
 		context: { ...queryContext },
 		defaultPreload: 'intent',
+		defaultPreloadStaleTime: 0,
 		scrollRestoration: true,
 		scrollRestorationBehavior: 'smooth',
-		Wrap: (props: { children: React.ReactNode }) => {
-			return (
-				<TanstackQuery.Provider {...queryContext}>
-					{props.children}
-				</TanstackQuery.Provider>
-			);
-		},
+		defaultViewTransition: true,
+		Wrap: ({ children }) => (
+			<TanstackQuery.Provider {...queryContext}>
+				{children}
+			</TanstackQuery.Provider>
+		),
 	});
 
 	setupRouterSsrQueryIntegration({

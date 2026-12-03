@@ -1,0 +1,39 @@
+import { getRouteApi } from '@tanstack/react-router';
+import { useForm as useTanStackForm } from '@tanstack/react-form';
+import { useMutation } from '@customcads/react-sdk';
+import { form } from '@/lib/utils';
+import { useFormTranslations } from '@/app/hooks/locales/translations/components';
+import { useForceLocaleRefresh } from '@/app/hooks/locales/useForceLocaleRefresh';
+import { schema } from '@/app/validators/reset-password';
+
+const Route = getRouteApi('/_shared/reset-password');
+
+export const useForm = () => {
+	const { email, token } = Route.useSearch();
+
+	const { mutateAsync: resetPassword, ...mutation } = useMutation(
+		({ identity }) => identity.resetPassword,
+	);
+
+	const tErrors = useFormTranslations('errors');
+	const tLabels = useFormTranslations('labels');
+
+	const formApi = useTanStackForm({
+		defaultValues: { password: '', confirmPassword: '' },
+		onSubmit: async ({ value }) => {
+			await resetPassword({ email, token, newPassword: value.password });
+		},
+		validators: {
+			onChange: schema({ tErrors, tLabels }),
+		},
+	});
+	useForceLocaleRefresh(() => formApi.validate('change'));
+
+	return {
+		form: formApi,
+		error: form.extractError(mutation.error as unknown),
+		handleSubmit: (e: React.SubmitEvent<HTMLFormElement>) =>
+			form.handleSubmit(e, formApi.handleSubmit),
+		isSuccess: mutation.isSuccess,
+	};
+};
